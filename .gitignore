@@ -1,0 +1,32 @@
+target/
+.idea/
+.vscode/
+.DS_Store
+.env
+.env.*
+*.jks
+*.keystore
+keystore.properties
+*.p12
+*.pem
+*.cer
+BRIEF.md
+NOTES.md
+TODO.md
+*.draft.md
+notes/
+# 官方原厂 recovery/镜像等本地参考素材，不进仓库
+stock/
+# 预览出图的兜底目录：正常出图由编译期的 SWEX_PREVIEW_OUT 指向工作区的
+# skyward-preview/，只有没设那个变量时才落回 ./preview-out。仍然不进仓库。
+preview-out/
+
+# Local build, QA and session-only files
+.work/
+HANDOFF.md
+PROJECT_STATUS.md
+NEXT_SESSION_PROMPT.md
+decrypt_runtime_host-*/
+harness-*/
+img_r10_native-*/
+r11_img_native-*/
