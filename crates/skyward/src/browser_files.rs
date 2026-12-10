@@ -27,6 +27,7 @@ pub struct BrowserRuntime {
     loading: bool,
 }
 impl BrowserRuntime {
+    #[cfg(test)]
     pub fn started(&self) -> bool {
         self.browser.is_some()
     }

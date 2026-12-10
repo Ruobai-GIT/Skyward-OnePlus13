@@ -862,10 +862,8 @@ fn flash_image(ctx: &Context, image: Image, size: u64) -> Result<Done> {
     let mut may_have_changed = false;
     let mut boot_set_may_have_changed = false;
     let flashed = (|| -> Result<Outcome> {
-        if filesystem {
-            if let Some(refusal) = short_of_charge(ctx.origin)? {
-                return Ok(Outcome::Refused(refusal));
-            }
+        if filesystem && let Some(refusal) = short_of_charge(ctx.origin)? {
+            return Ok(Outcome::Refused(refusal));
         }
         let mut file = BufReader::with_capacity(1 << 20, File::open(fuse::PACKAGE).context("open the package")?);
         let needed = image::expanded_size_controlled(&mut file, size, &mut || ctx.shared.cancelled())?;
@@ -1385,6 +1383,15 @@ fn failed(e: anyhow::Error) -> Outcome {
     Outcome::Failed(Failure::Error(format!("{e:#}")))
 }
 
+/// A pipe, both ends closed on exec.
+fn pipe() -> Result<(OwnedFd, OwnedFd)> {
+    let mut fds = [0; 2];
+    if unsafe { libc::pipe2(fds.as_mut_ptr(), libc::O_CLOEXEC) } != 0 {
+        return Err(io::Error::last_os_error()).context("make a pipe");
+    }
+    Ok(unsafe { (OwnedFd::from_raw_fd(fds[0]), OwnedFd::from_raw_fd(fds[1])) })
+}
+
 #[cfg(test)]
 mod identification_tests {
     use super::*;
@@ -1428,13 +1435,4 @@ mod identification_tests {
         assert!(format!("{:#}", result.unwrap_err()).contains("package identification was cancelled"));
         assert!(read.get() <= 8192, "cancellation must end the initial scan before the full payload is read");
     }
-}
-
-/// A pipe, both ends closed on exec.
-fn pipe() -> Result<(OwnedFd, OwnedFd)> {
-    let mut fds = [0; 2];
-    if unsafe { libc::pipe2(fds.as_mut_ptr(), libc::O_CLOEXEC) } != 0 {
-        return Err(io::Error::last_os_error()).context("make a pipe");
-    }
-    Ok(unsafe { (OwnedFd::from_raw_fd(fds[0]), OwnedFd::from_raw_fd(fds[1])) })
 }

@@ -38,7 +38,7 @@ use skyward_sys::uevent;
 use skyward_systems::Who;
 use skyward_ui::app::{
     App, Asked, BackupAt, BackupEnd, BackupEntry, BackupRefusal, ClashChoice, Data, DownloadEnd, Effect, EraseStop, FileKind, FileOp,
-    FileRow, FileTask, FsAction, FsRow, Have, Held, ItemEnd, ItemState, JobEnd, Keys, MountFailure, Part, PartKind, PartStop, Place,
+    FileRow, FileTask, FsAction, FsRow, Have, Held, ItemEnd, ItemState, JobEnd, MountFailure, Part, PartKind, PartStop, Place,
     RenameRefused, RootAccess, RootFailure, RootReport, RootTask, Screen, Shot, SkywardEnd, SkywardStage, Target, UsbDrive, UsbLink, Wipe, DATA_OPENING, DATA_PARTITION, DOWNLOADS,
     INSTALL_UNFINISHED, USB_DRIVE,
 };
@@ -1782,20 +1782,16 @@ impl<'a> Pages<'a> {
 
     /// One click of the motor, as strong as the settings say.
     fn click(&mut self) -> Result<()> {
-        if let Some(h) = &mut self.haptics {
-            if let Err(error) = h.click(self.app.state.vibration) {
-                let _ = skyward_sys::kmsg(&format!("optional haptics click failed: {error:#}"));
-            }
+        if let Some(h) = &mut self.haptics && let Err(error) = h.click(self.app.state.vibration) {
+            let _ = skyward_sys::kmsg(&format!("optional haptics click failed: {error:#}"));
         }
         Ok(())
     }
 
     /// The motor's ticks of the screen going off.
     fn ticks(&mut self) -> Result<()> {
-        if let Some(h) = &mut self.haptics {
-            if let Err(error) = h.ticks() {
-                let _ = skyward_sys::kmsg(&format!("optional haptics ticks failed: {error:#}"));
-            }
+        if let Some(h) = &mut self.haptics && let Err(error) = h.ticks() {
+            let _ = skyward_sys::kmsg(&format!("optional haptics ticks failed: {error:#}"));
         }
         Ok(())
     }
