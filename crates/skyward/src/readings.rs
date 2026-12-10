@@ -12,7 +12,9 @@ use std::time::{Duration, Instant};
 
 /// The battery is read this often, and at once when asked; all the
 /// readings every so many times instead.
+#[cfg_attr(not(target_os = "android"), allow(dead_code))]
 const BATTERY_EVERY: Duration = Duration::from_secs(1);
+#[cfg_attr(not(target_os = "android"), allow(dead_code))]
 const ALL_EVERY: u32 = 30;
 
 pub enum Reading {
@@ -24,6 +26,8 @@ pub enum Reading {
     All(Box<Result<DeviceInfo>>, Instant),
 }
 
+// The sampler is shared with host tests; this worker is driven by Android UI.
+#[cfg_attr(not(target_os = "android"), allow(dead_code))]
 pub struct Readings {
     taken: Told<Reading>,
     asks: Sender<()>,
@@ -57,6 +61,7 @@ fn sample_once(
     true
 }
 
+#[cfg_attr(not(target_os = "android"), allow(dead_code))]
 impl Readings {
     /// Start taking the readings of the phone `cfg` describes, the first a
     /// second from now. The thread ends once the screen lets them go.

@@ -6,31 +6,37 @@ use crate::credentials;
 use anyhow::Result;
 use skyward_ui::app::{Keys, Secret};
 
+#[cfg_attr(not(target_os = "android"), allow(dead_code))]
 pub(crate) const OWNER_BLOCKED: [&str; 3] = [
     "主用户的存储仍未打开；请重试打开 data 分区",
     "主使用者的儲存仍未開啟；請重試開啟 data 分割區",
     "Owner storage is still closed. Try opening the data partition again.",
 ];
+#[cfg_attr(not(target_os = "android"), allow(dead_code))]
 pub(crate) const CACHE_UNREAD: [&str; 3] = [
     "读取记住的解密凭据遇到问题；请手动输入",
     "讀取記住的解密憑據遇到問題；請手動輸入",
     "Reading the remembered credential failed. Enter it manually.",
 ];
+#[cfg_attr(not(target_os = "android"), allow(dead_code))]
 pub(crate) const CACHE_UNCHANGED: [&str; 3] = [
     "保存或清除解密凭据遇到问题；请手动解密",
     "儲存或清除解密憑據遇到問題；請手動解密",
     "Updating the remembered credential failed. Unlock manually.",
 ];
+#[cfg_attr(not(target_os = "android"), allow(dead_code))]
 pub(crate) const AUTOMATIC_FAILED: [&str; 3] = [
     "记住的凭据未打开用户存储；请手动输入",
     "記住的憑據未開啟使用者儲存；請手動輸入",
     "The remembered credential did not open the user's files. Enter it manually.",
 ];
+#[cfg_attr(not(target_os = "android"), allow(dead_code))]
 pub(crate) const UNLOCK_RETRY: [&str; 3] = [
     "用户存储仍未打开；请重新输入解密凭据",
     "使用者儲存仍未開啟；請重新輸入解密憑據",
     "The user's files are still closed. Enter the credential again.",
 ];
+#[cfg_attr(not(target_os = "android"), allow(dead_code))]
 pub(crate) const UNLOCK_NOT_STARTED: [&str; 3] = [
     "解密任务尚未启动；请手动重试",
     "解密工作尚未啟動；請手動重試",
@@ -199,6 +205,7 @@ impl Lifecycle {
 
     /// The result Adapter preserves Err and projects actual Closed records.
     /// It never treats missing results or the absence of a manual lock as success.
+    #[cfg_attr(not(target_os = "android"), allow(dead_code))]
     pub(crate) fn unlocked_result<T>(
         &mut self,
         remember: bool,

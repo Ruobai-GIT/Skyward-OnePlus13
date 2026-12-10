@@ -19,6 +19,8 @@ pub mod settings;
 pub mod sprite;
 pub mod surface;
 pub mod term;
+// The generated locale catalog keeps strings shared across build variants.
+#[allow(dead_code)]
 pub(crate) mod texts;
 pub mod theme;
 pub mod widgets;

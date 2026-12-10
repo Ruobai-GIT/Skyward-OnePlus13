@@ -585,19 +585,18 @@ fn content_kind(value: &str) -> Result<bool, String> {
     let mut parts = value.split(';');
     let kind = parts.next().unwrap_or("").trim().to_ascii_lowercase();
     for parameter in parts {
-        if let Some((key, value)) = parameter.trim().split_once('=') {
-            if key.trim().eq_ignore_ascii_case("charset")
-                && !matches!(
-                    value
-                        .trim()
-                        .trim_matches(['\'', '"'])
-                        .to_ascii_lowercase()
-                        .as_str(),
-                    "utf-8" | "utf8" | "us-ascii" | "ascii"
-                )
-            {
-                return Err("Unsupported text encoding (UTF-8 required)".into());
-            }
+        if let Some((key, value)) = parameter.trim().split_once('=')
+            && key.trim().eq_ignore_ascii_case("charset")
+            && !matches!(
+                value
+                    .trim()
+                    .trim_matches(['\'', '"'])
+                    .to_ascii_lowercase()
+                    .as_str(),
+                "utf-8" | "utf8" | "us-ascii" | "ascii"
+            )
+        {
+            return Err("Unsupported text encoding (UTF-8 required)".into());
         }
     }
     match kind.as_str() {

@@ -13,7 +13,7 @@
 //! Namespace changes after the final observation also remain possible. `Created`
 //! reports the submitted path, which may be stale if its parent was renamed.
 use crate::{Keeps, Ownership};
-use anyhow::{Context, Result, bail};
+use anyhow::{Context, Result};
 use std::ffi::{CString, OsStr};
 use std::fs::File;
 use std::os::fd::{AsRawFd, FromRawFd};
@@ -320,6 +320,7 @@ fn checkpoint(stage: Stage) -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use anyhow::bail;
     use std::fs;
     use std::os::unix::fs::MetadataExt;
     use std::sync::atomic::{AtomicUsize, Ordering};

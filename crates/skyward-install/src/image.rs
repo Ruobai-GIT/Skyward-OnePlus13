@@ -429,10 +429,10 @@ pub fn targets(kind: ImageKind, named: Option<&str>, dir: &Path, logical: &[Stri
             }
         }
     }
-    if let Some(name) = named {
-        if let Some(index) = found.iter().position(|target| target.name == name) {
-            found[..=index].rotate_right(1);
-        }
+    if let Some(name) = named
+        && let Some(index) = found.iter().position(|target| target.name == name)
+    {
+        found[..=index].rotate_right(1);
     }
     Ok(found)
 }

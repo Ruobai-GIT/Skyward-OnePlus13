@@ -186,26 +186,14 @@ const REBOOT_TARGETS: [(Text, Option<Text>); 6] = [
 const WLAN: Text = crate::texts::page::WLAN;
 const WLAN_PERMISSION: Text = crate::lang::legacy(["允许实验性 WLAN", "允許實驗性 Wi-Fi", "Allow experimental Wi-Fi"]);
 const DECRYPT: Text = crate::texts::page::DECRYPT;
-const ADVANCED: Text = crate::texts::page::ADVANCED;
-const SETTINGS: Text = crate::texts::page::SETTINGS;
-const REBOOT: Text = crate::texts::page::REBOOT;
 const ABOUT: Text = crate::texts::page::ABOUT;
-const SPECS: Text = crate::texts::page::SPECS;
-const LOGS: Text = crate::texts::page::LOGS;
-const SCREEN_TIMEOUT: Text = crate::texts::page::SCREEN_TIMEOUT;
-const UPDATE: Text = crate::texts::page::UPDATE;
-const SKYWARD_UPDATE: Text = crate::texts::page::SKYWARD_UPDATE;
 const FILES: Text = crate::texts::page::FILES;
-const TERMINAL: Text = crate::texts::page::TERMINAL;
-const LANGUAGE: Text = crate::texts::page::LANGUAGE;
-const TIME_ZONE: Text = crate::texts::page::TIME_ZONE;
 const PERSONALIZATION: Text = crate::lang::legacy(["个性化选项", "個人化選項", "Personalization"]);
 const RINGTONE: Text = crate::lang::legacy(["铃声", "鈴聲", "Ringtone"]);
 const SOUND_EFFECTS: Text = crate::lang::legacy(["通知声音", "通知聲音", "Notification sounds"]);
 const WALLPAPER_TITLE: Text = crate::lang::legacy(["壁纸", "桌布", "Wallpaper"]);
 const LICENSE: Text = crate::texts::page::LICENSE;
 const FONTS: Text = crate::texts::page::FONTS;
-const DUAL_BOOT: Text = crate::texts::page::DUAL_BOOT;
 
 /// A canvas for a page `h` tall in the colour `bg`, holding the rows `cx`
 /// asks to be drawn.
@@ -836,8 +824,8 @@ pub fn home(cx: &Ctx) -> Frame {
     // phone can hold a second system, the two systems.
     let mut rows = Vec::new();
     let mut opens = Vec::new();
-    if cx.state.wlan.is_some() {
-        rows.push(Row::new(l.pick(WLAN)).icon(BLUE, Icon::Wlan).trail(Trail::Value(fmt::wlan_value(l, cx.state.wlan.as_ref().expect("WLAN exists")))));
+    if let Some(wlan) = &cx.state.wlan {
+        rows.push(Row::new(l.pick(WLAN)).icon(BLUE, Icon::Wlan).trail(Trail::Value(fmt::wlan_value(l, wlan))));
         opens.push(Action::Open(Screen::Wlan));
     }
     let starts = systems_value(cx);

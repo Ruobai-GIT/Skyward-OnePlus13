@@ -160,6 +160,8 @@ impl CreateRuntime {
         Some(app.entry_created(completion.0, completion.1, now))
     }
 
+    // The Android frame loop consumes this; host tests exercise the worker directly.
+    #[cfg_attr(not(target_os = "android"), allow(dead_code))]
     pub fn wait_timeout(&self, timeout: i32) -> i32 {
         if self.busy() {
             if timeout < 0 { 50 } else { timeout.min(50) }
@@ -252,7 +254,7 @@ mod tests {
         let server = std::thread::spawn(move || {
             let (mut stream, _) = listener.accept().unwrap();
             let mut buf = [0; 4096];
-            stream.read(&mut buf).unwrap();
+            assert!(stream.read(&mut buf).unwrap() > 0, "browser request was empty");
             seen_tx.send(()).unwrap();
             release_rx.recv_timeout(Duration::from_secs(5)).unwrap();
             let body = "<title>Runtime fixture</title><p>native body</p><a href='/next'>Next</a><form action='/'><input type='password' name='password'><input type='hidden' name='hidden' value='HIDDEN_SENTINEL'></form>";
@@ -295,7 +297,7 @@ mod tests {
         let server = std::thread::spawn(move || {
             let (mut stream, _) = listener.accept().unwrap();
             let mut buf = [0; 4096];
-            stream.read(&mut buf).unwrap();
+            assert!(stream.read(&mut buf).unwrap() > 0, "browser request was empty");
             let body = "<title>Runtime fixture</title><p>native body</p><a href='/next'>Next</a><form action='/'><input type='password' name='password'><input type='hidden' name='hidden' value='HIDDEN_SENTINEL'></form>";
             write!(stream, "HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}", body.len()).unwrap();
         });

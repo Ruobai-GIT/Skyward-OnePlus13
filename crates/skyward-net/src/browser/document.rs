@@ -154,10 +154,9 @@ pub(super) fn parse(base: &Url, source: &str, status: u16, html: bool) -> Result
                     content_kind(&format!("text/html; charset={charset}"))?;
                 }
                 if attr(attrs, "http-equiv").is_some_and(|v| v.eq_ignore_ascii_case("content-type"))
+                    && let Some(content) = attr(attrs, "content")
                 {
-                    if let Some(content) = attr(attrs, "content") {
-                        content_kind(&content)?;
-                    }
+                    content_kind(&content)?;
                 }
             }
             "head" => in_head = !closing,
@@ -166,20 +165,17 @@ pub(super) fn parse(base: &Url, source: &str, status: u16, html: bool) -> Result
                 if let Some((url, label)) = anchor.take() {
                     push_link(&mut doc, url, label);
                 }
-                if !closing {
-                    if let Some(href) = attr(attrs, "href") {
-                        if let Ok(url) = resolve(base, &href) {
-                            anchor = Some((url.to_string(), String::new()));
-                        }
-                    }
+                if !closing
+                    && let Some(href) = attr(attrs, "href")
+                    && let Ok(url) = resolve(base, &href)
+                {
+                    anchor = Some((url.to_string(), String::new()));
                 }
             }
             "br" | "p" | "div" | "li" | "h1" | "h2" | "h3" | "h4" | "tr" | "pre" | "hr"
-                if !in_head =>
+                if !in_head && !doc.text.ends_with('\n') =>
             {
-                if !doc.text.ends_with('\n') {
-                    append(&mut doc.text, "\n", TEXT_LIMIT, &mut doc.truncated);
-                }
+                append(&mut doc.text, "\n", TEXT_LIMIT, &mut doc.truncated);
             }
             _ => {}
         }

@@ -319,12 +319,6 @@ pub(super) fn joined(name: &str, stage: Joining) -> Wlan {
     }
 }
 
-/// Partitions an image can go to, each of which the phone has in both
-/// slots.
-pub(super) fn slotted(names: &[&str]) -> Vec<FlashTarget> {
-    names.iter().map(|name| FlashTarget { name: name.to_string(), place: FlashPlace::Slotted }).collect()
-}
-
 #[test]
 fn r11_browser_home_entry_and_family_exit_stop() {
     use skyward_net::browser::Command;

@@ -10,10 +10,10 @@ fn browser() -> Browser {
 fn done(browser: &mut Browser) -> BrowserState {
     let deadline = Instant::now() + Duration::from_secs(5);
     loop {
-        if let Some(state) = browser.poll() {
-            if !state.loading {
-                return state;
-            }
+        if let Some(state) = browser.poll()
+            && !state.loading
+        {
+            return state;
         }
         assert!(Instant::now() < deadline, "browser did not complete");
         std::thread::yield_now();

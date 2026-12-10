@@ -11,6 +11,8 @@ pub(crate) enum State {
     Ok { temperature: bool },
 }
 
+// These format observations for the Android runtime log, outside host test builds.
+#[cfg_attr(not(target_os = "android"), allow(dead_code))]
 impl State {
     pub(crate) fn result(self) -> &'static str {
         match self {

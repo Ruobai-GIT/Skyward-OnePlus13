@@ -421,6 +421,7 @@ mod client {
     /// How asking to keep a lease went.
     #[derive(Debug, PartialEq, Eq)]
     pub enum Kept {
+        #[expect(clippy::enum_variant_names, reason = "Keep the existing lease-renewal result name")]
         Kept(Lease),
         /// The server says the address is no longer to be had.
         Refused,
