@@ -32,7 +32,7 @@ impl Action {
     pub fn label(self, lang: Lang) -> &'static str {
         lang.pick(match self {
             Action::Continue => ["Continue Startup", "继续启动"],
-            Action::Reset => ["Reset Skyward-Extra", "重置 Skyward-Extra"],
+            Action::Reset => ["Reset Skyward-OnePlus13", "重置 Skyward-OnePlus13"],
             Action::Troubleshoot => ["Troubleshoot", "疑难解答"],
             Action::Fastboot => ["Start Fastboot mode", "启动 Fastboot 模式"],
             Action::PowerOff => ["Power off", "关机"],

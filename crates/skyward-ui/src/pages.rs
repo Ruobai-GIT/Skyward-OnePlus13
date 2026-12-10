@@ -164,7 +164,7 @@ pub fn confirm_label(which: Confirm, s: &State) -> (&'static str, bool) {
 }
 
 /// The home page's large title.
-pub const HOME_TITLE: &str = "Skyward-Extra";
+pub const HOME_TITLE: &str = "Skyward-OnePlus13";
 pub const SEARCH_HINT: Text = crate::texts::search::HINT;
 
 /// The calculator's title, and the name of its icon on the desktop.
@@ -1078,7 +1078,7 @@ pub fn about(cx: &Ctx) -> Frame {
     let (out, summary_top, bottom) = about_cards(cx, &mut c);
     let canvas = fit(c, t, bottom);
     let art = HeroArt {
-        wordmark: widgets::wordmark(t, f, "Skyward-Extra", m.dp(233.7), m.dp(37.8)),
+        wordmark: widgets::wordmark(t, f, "Skyward-OnePlus13", m.dp(233.7), m.dp(37.8)),
         version: widgets::version_line(t, f, &version_text()),
         author: widgets::author_line(t, f, AUTHOR),
         runs: canvas.runs(),

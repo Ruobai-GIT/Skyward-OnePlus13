@@ -13,7 +13,7 @@ use super::menu::{Action, Crash, Reason, View, ITEMS};
 use super::screen::{Screen, CELL_H, INK, LINE_H, LIT, SCALE};
 
 /// What the panel says at the top.
-pub(crate) const TITLE: [&str; 2] = ["Skyward-Extra Startup Menu", "Skyward-Extra 启动菜单"];
+pub(crate) const TITLE: [&str; 2] = ["Skyward-OnePlus13 Startup Menu", "Skyward-OnePlus13 启动菜单"];
 
 /// What the two keys do, spelled out.
 ///
@@ -252,8 +252,8 @@ pub(crate) fn failure(crash: Crash, code: i32, reason: Option<Reason>, lang: Lan
     // problems, and whoever is holding it already knows which one happened —
     // so name it, rather than print one generic sentence for both.
     let what = match crash {
-        Crash::Startup => ["Skyward-Extra has failed to startup.", "Skyward-Extra 启动失败了。"],
-        Crash::Runtime => ["Skyward-Extra stopped while running.", "Skyward-Extra 已停止运行。"],
+        Crash::Startup => ["Skyward-OnePlus13 has failed to startup.", "Skyward-OnePlus13 启动失败了。"],
+        Crash::Runtime => ["Skyward-OnePlus13 stopped while running.", "Skyward-OnePlus13 已停止运行。"],
     };
     let mut lines = vec![
         Line::plain(lang.pick(what)),
@@ -489,8 +489,8 @@ mod tests {
     fn a_failure_says_what_happened_and_ends_with_the_way_out() {
         for lang in BOTH {
             for (crash, what) in [
-                (Crash::Startup, ["Skyward-Extra has failed to startup.", "Skyward-Extra 启动失败了。"]),
-                (Crash::Runtime, ["Skyward-Extra stopped while running.", "Skyward-Extra 已停止运行。"]),
+                (Crash::Startup, ["Skyward-OnePlus13 has failed to startup.", "Skyward-OnePlus13 启动失败了。"]),
+                (Crash::Runtime, ["Skyward-OnePlus13 stopped while running.", "Skyward-OnePlus13 已停止运行。"]),
             ] {
                 let lines = failure(crash, 139, None, lang);
                 assert_eq!(lines[0].text(), lang.pick(what), "{lang:?}: the screen names which case it was");
@@ -627,7 +627,7 @@ mod tests {
     ///
     /// The drawer falls back to `?` for a character it cannot find, which
     /// keeps the panel up but spells the line wrong — and a menu reading
-    /// "重置 Skyward-Extra" as "?? Skyward-Extra" is worse than no menu. So
+    /// "重置 Skyward-OnePlus13" as "?? Skyward-OnePlus13" is worse than no menu. So
     /// the coverage is checked here, on the strings themselves, instead of
     /// discovered on a phone.
     #[test]
