@@ -1005,11 +1005,17 @@ mod tests {
         let m = t.m;
         let mut app = App::new(Screen::Home, W, H, PPD);
         let mut screen = Canvas::new(W, H);
-        // The bar's top along a column through it, clear of the title and
-        // the placeholder: the first row in the field's grey.
-        let x = m.dp(300.0) as u32;
+        // Find a solid strip inside both search capsules. A single grey pixel
+        // can also be part of the longer wordmark while it fades and blurs.
+        let (left, right) = (m.dp(240.0) as u32, m.dp(300.0) as u32);
+        let ink = [t.pal.search.r, t.pal.search.g, t.pal.search.b, t.pal.search.a];
         let top = |screen: &Canvas| {
-            (m.dp(40.0) as u32..H).find(|&y| screen.data[((y * W + x) * 4) as usize] == t.pal.search.r).map(|y| y as f32)
+            (m.dp(40.0) as u32..H).find(|&y| {
+                (left..right).all(|x| {
+                    let at = ((y * W + x) * 4) as usize;
+                    screen.data[at..at + 4] == ink
+                })
+            }).map(|y| y as f32)
         };
         let grey = |screen: &Canvas, y: f32| screen.data[((y as u32 * W + W / 2) * 4) as usize];
         let (home, field) = (m.content_top, widgets::search_layout(&t).0.y);
